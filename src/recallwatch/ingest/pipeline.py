@@ -8,7 +8,7 @@ from recallwatch.settings import Settings
 from recallwatch.ingest.clean import clean_records
 
 def run_ingestion(limit: int = 200, data_dir: str | Path | None = None) -> list:
-    if data_dir:
+    if data_dir: #path injection for testing 
         base_dir = Path(data_dir)
     else:
         settings = Settings()

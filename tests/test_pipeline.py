@@ -25,6 +25,7 @@ def test_run_pipeline(tmp_path):
         ]
     }
 
+    #mocking to make sure this is a unit test
     with patch(
         "recallwatch.ingest.pipeline.fetch_recalls",
          return_value = fake_data, 

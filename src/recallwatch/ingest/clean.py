@@ -13,11 +13,12 @@ def clean_records(raw_records: list, quarantine_path : str) -> list:
     recall_records = []
     path = Path(quarantine_path)
 
-    path.parent.mkdir(parents = True, exist_ok = True)
+    path.parent.mkdir(parents = True, exist_ok = True) #check if path exists
 
 
     for raw_record in raw_records:
         try:
+            # directly accessing values without using get function because all fields are mandatory and we need to raise error if any absent
             recall_number = raw_record["recall_number"]
             recalling_firm = raw_record["recalling_firm"]
             classification = raw_record["classification"]
@@ -34,7 +35,7 @@ def clean_records(raw_records: list, quarantine_path : str) -> list:
                 "raw_record": raw_record,
                 "error": str(exc)
             }
-            with path.open("a", encoding = "utf-8") as file:
+            with path.open("a", encoding = "utf-8") as file: #opening quarantine path in append mode because it is a jsonl
                 json.dump(record, file)
                 file.write("\n")
 

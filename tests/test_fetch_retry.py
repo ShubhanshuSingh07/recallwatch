@@ -21,6 +21,7 @@ def test_fetch_retries_on_request_error():
             "https://api.fda.gov/food/enforcement.json"
         )
     )
+    #creating mock failures to test retry loops
     with patch(
         "recallwatch.ingest.fetch.httpx.get",
         side_effect = [
